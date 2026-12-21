@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#0b1120">
+    <meta name="description" content="Inverex inverter monitoring dashboard with clearly labelled simulated readings.">
+    <title>Inverex Monitor · Overview</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="/static/dashboard.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/chart.js@4.4.8/dist/chart.umd.min.js"></script>
+    <script defer src="/static/dashboard.js"></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" id="sidebar">
+        <a class="brand" href="#overview" aria-label="Inverex Monitor home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 32 32" fill="none">
+              <path d="M17.9 3.5 8.6 17h6.2l-.8 11.5L23.4 15h-6.2l.7-11.5Z" fill="currentColor"/>
+            </svg>
+          </span>
+          <span class="brand-copy"><strong>inverex</strong><small>ENERGY MONITOR</small></span>
+        </a>
+
+        <div class="nav-caption">WORKSPACE</div>
+        <nav class="side-nav" aria-label="Dashboard sections">
+          <a class="nav-link active" href="#overview" data-nav="overview">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="5" rx="2"/><rect x="13" y="10" width="8" height="11" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/></svg>
+            <span>Overview</span>
+          </a>
+          <a class="nav-link" href="#battery" data-nav="battery">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="17" height="10" rx="2"/><path d="M23 10v4M7 10v4m5-4v4"/></svg>
+            <span>Battery</span>
+          </a>
+          <a class="nav-link" href="#solar" data-nav="solar">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.5"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
+            <span>Solar</span>
+          </a>
+          <a class="nav-link" href="#grid" data-nav="grid">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m13 2-3 8h6l-5 12 1-9H6l7-11Z"/></svg>
+            <span>Grid</span>
+          </a>
+          <a class="nav-link" href="#inverter" data-nav="inverter">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 8h8M8 12h2m4 0h2M9 17h6"/></svg>
+            <span>Inverter</span>
+          </a>
+          <a class="nav-link" href="#load" data-nav="load">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5m0 14h17M8 15l3-4 3 2 5-7"/></svg>
+            <span>Load</span>
+          </a>
+        </nav>
+
+        <div class="sidebar-spacer"></div>
+        <div class="sidebar-device">
+          <div class="device-icon">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="3"/><path d="M9 7h6M9 12h6M9 17h2"/></svg>
+          </div>
+          <div><strong>Inverex system</strong><span id="sidebarDeviceState">Simulation active</span></div>
+          <span class="pulse-dot" aria-hidden="true"></span>
+        </div>
+        <div class="sidebar-foot">LOCAL MONITORING · v0.1</div>
+      </aside>
+
+      <main class="main-content">
+        <header class="topbar">
+          <button class="icon-button mobile-menu" id="menuToggle" aria-label="Open navigation" aria-expanded="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          </button>
+          <div class="breadcrumb"><span>Workspace</span><span class="crumb-slash">/</span><strong>Overview</strong></div>
+          <div class="topbar-actions">
+            <div class="live-pill" id="connectionBadge"><span class="pulse-dot"></span><span>SIMULATION</span></div>
+            <button class="icon-button refresh-button" id="refreshButton" aria-label="Refresh dashboard">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M6.1 9A7 7 0 0 1 18 6l2 6M4 12l2 6a7 7 0 0 0 11.9-3"/></svg>
+            </button>
+            <span class="updated-label" id="lastUpdated">Waiting for readings</span>
+          </div>
+        </header>
+
+        <div class="content-wrap">
+          <section class="page-intro" id="overview">
+            <div>
+              <div class="eyebrow"><span class="eyebrow-line"></span> POWER SYSTEM / LIVE MONITOR</div>
+              <h1>Energy overview</h1>
+              <p class="page-description">A clear view of your power system, from sunlight to the loads it serves.</p>
+            </div>
+            <div class="intro-meta">
+              <span class="meta-label">SYSTEM TIME</span>
+              <strong id="systemClock">--:--:--</strong>
+              <span id="systemDate">Connecting to simulator</span>
+            </div>
+          </section>
+
+          <section class="simulation-banner" id="simulationBanner" aria-label="Simulation notice">
+            <span class="banner-icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2.8 19h18.4L12 3Z"/><path d="M12 9v4m0 3h.01"/></svg>
+            </span>
+            <div><strong id="simulationBannerTitle">SIMULATION MODE</strong><span id="simulationBannerMessage">All readings are generated sample data — no physical inverter is connected or controlled.</span></div>
+            <span class="banner-tag" id="simulationBannerTag">DEMO DATA</span>
+          </section>
+
+          <section class="section-block" aria-labelledby="liveMetricsTitle">
+            <div class="section-heading">
+              <div><span class="section-kicker">AT A GLANCE</span><h2 id="liveMetricsTitle">Live system metrics</h2></div>
+              <span class="section-note"><span class="live-indicator" id="refreshLiveDot"></span><span id="refreshStatus">Refreshes automatically</span></span>
+            </div>
+            <div class="metric-grid overview-metrics">
+              <article class="metric-card metric-solar">
+                <div class="metric-top"><span class="metric-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.5"/><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></span><span class="metric-label">SOLAR GENERATION</span><span class="metric-more">PV</span></div>
+                <div class="metric-value"><strong id="overviewSolar">—</strong><span>kW</span></div><div class="metric-foot"><span class="trend-up">●</span> <span id="solarFoot">Live array output</span></div>
+              </article>
+              <article class="metric-card metric-battery">
+                <div class="metric-top"><span class="metric-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="17" height="10" rx="2"/><path d="M23 10v4M7 10v4m5-4v4"/></svg></span><span class="metric-label">BATTERY CHARGE</span><span class="metric-more">SOC</span></div>
+                <div class="metric-value"><strong id="overviewBattery">—</strong><span>%</span></div><div class="metric-foot"><span class="status-dot green"></span><span id="batteryFoot">State of charge</span></div>
+              </article>
+              <article class="metric-card metric-grid-card">
+                <div class="metric-top"><span class="metric-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m13 2-3 8h6l-5 12 1-9H6l7-11Z"/></svg></span><span class="metric-label">GRID INPUT</span><span class="metric-more">AC</span></div>
+                <div class="metric-value"><strong id="overviewGrid">—</strong><span>V</span></div><div class="metric-foot"><span class="status-dot green" id="gridOverviewDot"></span><span id="gridFoot">Grid status</span></div>
+              </article>
+              <article class="metric-card metric-load">
+                <div class="metric-top"><span class="metric-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5m0 14h17M8 15l3-4 3 2 5-7"/></svg></span><span class="metric-label">CURRENT LOAD</span><span class="metric-more">OUTPUT</span></div>
+                <div class="metric-value"><strong id="overviewLoad">—</strong><span>kW</span></div><div class="metric-foot"><span class="status-dot blue"></span><span id="loadFoot">Household consumption</span></div>
+              </article>
+            </div>
+          </section>
+
+          <section class="overview-grid section-block">
+            <article class="panel power-panel">
+              <div class="panel-heading">
+                <div><span class="section-kicker">REAL-TIME BALANCE</span><h2>Power flow</h2></div>
+                <span class="chart-period"><span class="live-indicator" id="flowLiveDot"></span><span id="flowLiveLabel">LIVE</span></span>
+              </div>
+              <div class="flow-grid">
+                <div class="flow-node solar-node"><span class="flow-node-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.5"/><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2"/></svg></span><span class="flow-name">SOLAR</span><strong id="flowSolar">—</strong><small>PV array</small></div>
+                <span class="flow-connector"><i></i><i></i><i></i></span>
+                <div class="flow-node inverter-node"><span class="flow-node-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="3"/><path d="m13 7-3 5h4l-3 5"/></svg></span><span class="flow-name">INVERTER</span><strong id="flowMode">—</strong><small id="flowOutput">— V output</small></div>
+                <span class="flow-connector"><i></i><i></i><i></i></span>
+                <div class="flow-node load-node"><span class="flow-node-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5m0 14h17M8 15l3-4 3 2 5-7"/></svg></span><span class="flow-name">YOUR LOAD</span><strong id="flowLoad">—</strong><small>Active consumption</small></div>
+              </div>
+              <div class="flow-foot">
+                <span><span class="legend-dot solar-legend"></span> Solar <strong id="flowSolarLegend">—</strong></span>
+                <span><span class="legend-dot battery-legend"></span> Battery <strong id="flowBattery">—</strong></span>
+                <span><span class="legend-dot grid-legend"></span> Grid <strong id="flowGrid">—</strong></span>
+              </div>
+            </article>
+
+            <article class="panel system-panel">
+              <div class="panel-heading"><div><span class="section-kicker">SYSTEM STATUS</span><h2>At a glance</h2></div><span class="health-chip" id="healthChip"><span class="status-dot green"></span> Healthy</span></div>
+              <div class="status-list">
+                <div><span class="status-symbol solar-symbol">☼</span><span class="status-name">Solar array</span><strong id="solarStatus">—</strong><span class="status-dot green" id="solarStatusDot"></span></div>
+                <div><span class="status-symbol battery-symbol">▰</span><span class="status-name">Battery</span><strong id="batteryStatus">—</strong><span class="status-dot green" id="batteryStatusDot"></span></div>
+                <div><span class="status-symbol grid-symbol">⌁</span><span class="status-name">Utility grid</span><strong id="gridStatus">—</strong><span class="status-dot green" id="gridStatusDot"></span></div>
+                <div><span class="status-symbol inverter-symbol">ϟ</span><span class="status-name">Inverter</span><strong id="inverterStatus">—</strong><span class="status-dot green" id="inverterStatusDot"></span></div>
+              </div>
+              <div class="status-footer"><span>Operating mode</span><strong id="overviewMode">—</strong></div>
+            </article>
+          </section>
+
+          <section class="section-block detail-section" id="battery">
+            <div class="section-heading"><div><span class="section-kicker">ENERGY STORAGE</span><h2>Battery monitoring</h2></div><span class="section-note" id="batteryChargeState">—</span></div>
+            <div class="detail-grid">
+              <article class="panel detail-metrics">
+                <div class="detail-stat"><span>State of charge</span><strong><span id="batterySoc">—</span><small>%</small></strong><div class="progress-track"><span id="batteryProgress"></span></div></div>
+                <div class="detail-stat"><span>Battery voltage</span><strong><span id="batteryVoltage">—</span><small>V</small></strong></div>
+                <div class="detail-stat"><span>Battery current</span><strong><span id="batteryCurrent">—</span><small>A</small></strong></div>
+                <div class="detail-stat"><span>Battery power</span><strong><span id="batteryPower">—</span><small>W</small></strong></div>
+                <div class="detail-stat"><span>Battery temperature</span><strong><span id="batteryTemperature">—</span><small>°C</small></strong></div>
+              </article>
+              <article class="panel chart-panel"><div class="panel-heading"><div><span class="section-kicker">HISTORY</span><h3>Battery performance</h3></div><span class="chart-period" id="batteryChartPeriod">LIVE</span></div><div class="chart-wrap"><canvas id="batteryChart" aria-label="Battery charge and voltage history"></canvas></div></article>
+            </div>
+          </section>
+
+          <section class="section-block detail-section" id="solar">
+            <div class="section-heading"><div><span class="section-kicker">PV ARRAY</span><h2>Solar monitoring</h2></div><span class="section-note">Generation and input</span></div>
+            <div class="detail-grid">
+              <article class="panel detail-metrics">
+                <div class="detail-stat"><span>PV input voltage</span><strong><span id="pvVoltage">—</span><small>V</small></strong></div>
+                <div class="detail-stat"><span>PV input current</span><strong><span id="pvCurrent">—</span><small>A</small></strong></div>
+                <div class="detail-stat"><span>Solar generation</span><strong><span id="solarGeneration">—</span><small>W</small></strong></div>
+                <div class="detail-stat"><span>Energy today</span><strong><span id="solarToday">—</span><small>kWh</small></strong></div>
+              </article>
+              <article class="panel chart-panel"><div class="panel-heading"><div><span class="section-kicker">TODAY</span><h3>Solar generation</h3></div><span class="chart-period">WATTS</span></div><div class="chart-wrap"><canvas id="solarChart" aria-label="Solar generation history"></canvas></div></article>
+            </div>
+          </section>
+
+          <section class="section-block detail-section" id="grid">
+            <div class="section-heading"><div><span class="section-kicker">UTILITY INPUT</span><h2>Grid monitoring</h2></div><span class="section-note" id="gridConnectionLabel">—</span></div>
+            <div class="detail-grid">
+              <article class="panel detail-metrics">
+                <div class="detail-stat"><span>Grid voltage</span><strong><span id="gridVoltage">—</span><small>V</small></strong></div>
+                <div class="detail-stat"><span>Grid frequency</span><strong><span id="gridFrequency">—</span><small>Hz</small></strong></div>
+                <div class="detail-stat"><span>Grid power</span><strong><span id="gridPower">—</span><small>W</small></strong></div>
+                <div class="detail-stat"><span>Availability</span><strong class="status-text" id="gridAvailability">—</strong></div>
+              </article>
+              <article class="panel chart-panel"><div class="panel-heading"><div><span class="section-kicker">INPUT QUALITY</span><h3>Grid performance</h3></div><span class="chart-period" id="gridChartPeriod">LIVE</span></div><div class="chart-wrap"><canvas id="gridChart" aria-label="Grid voltage and frequency history"></canvas></div></article>
+            </div>
+          </section>
+
+          <section class="section-block detail-section" id="inverter">
+            <div class="section-heading"><div><span class="section-kicker">CONVERSION &amp; SAFETY</span><h2>Inverter health</h2></div><span class="section-note">Read-only monitoring</span></div>
+            <div class="inverter-grid">
+              <article class="panel detail-metrics inverter-metrics">
+                <div class="detail-stat"><span>Output voltage</span><strong><span id="outputVoltage">—</span><small>V</small></strong></div>
+                <div class="detail-stat"><span>Output frequency</span><strong><span id="outputFrequency">—</span><small>Hz</small></strong></div>
+                <div class="detail-stat"><span>Inverter temperature</span><strong><span id="inverterTemperature">—</span><small>°C</small></strong></div>
+                <div class="detail-stat"><span>Operating mode</span><strong class="mode-value" id="inverterMode">—</strong></div>
+                <div class="detail-stat"><span>Health status</span><strong class="status-text" id="inverterHealth">—</strong></div>
+              </article>
+              <article class="panel alerts-panel"><div class="panel-heading"><div><span class="section-kicker">EVENT LOG</span><h3>Warnings &amp; alerts</h3></div><span class="alert-count" id="alertCount">0</span></div><div class="alert-list" id="alertList"><div class="empty-state">Loading system events…</div></div></article>
+            </div>
+          </section>
+
+          <section class="section-block detail-section" id="load">
+            <div class="section-heading"><div><span class="section-kicker">OUTPUT CONSUMPTION</span><h2>Load monitoring</h2></div><span class="section-note">Estimated energy is simulated</span></div>
+            <div class="detail-grid">
+              <article class="panel detail-metrics">
+                <div class="detail-stat"><span>Current consumption</span><strong><span id="loadPower">—</span><small>W</small></strong></div>
+                <div class="detail-stat"><span>Load utilization</span><strong><span id="loadPercent">—</span><small>%</small></strong><div class="progress-track"><span id="loadProgress"></span></div></div>
+                <div class="detail-stat"><span>Estimated energy today</span><strong><span id="loadEnergy">—</span><small>kWh</small></strong></div>
+                <div class="detail-stat"><span>Output voltage</span><strong><span id="loadOutputVoltage">—</span><small>V</small></strong></div>
+              </article>
+              <article class="panel chart-panel"><div class="panel-heading"><div><span class="section-kicker">CONSUMPTION HISTORY</span><h3>Load profile</h3></div><span class="chart-period" id="loadChartPeriod">LIVE</span></div><div class="chart-wrap"><canvas id="loadChart" aria-label="Load consumption history"></canvas></div></article>
+            </div>
+          </section>
+
+          <section class="section-block connection-section">
+            <article class="panel connection-panel">
+              <div class="panel-heading"><div><span class="section-kicker">HARDWARE PREPARATION</span><h2>Serial devices</h2></div><span class="hardware-disabled"><span class="status-dot amber"></span> HARDWARE DISABLED</span></div>
+              <p class="connection-copy">The application only enumerates available serial devices. It does not open a COM port or send inverter commands. Confirm your exact model, protocol, and wiring before enabling any hardware integration.</p>
+              <div id="serialDevices" class="serial-list"><span class="empty-state">Scanning available serial devices…</span></div>
+            </article>
+          </section>
+
+          <footer class="page-footer"><span>INVEREX MONITOR</span><span>SIMULATED DATA · NO HARDWARE COMMANDS SENT</span><span id="footerTimestamp">—</span></footer>
+        </div>
+      </main>
+    </div>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>
